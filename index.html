@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mendoza Wine App</title>
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Material+Symbols+Outlined:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-live="polite">
+      <section class="screen screen-splash is-active" data-screen="splash">
+        <div class="hero-photo hero-photo-splash" aria-hidden="true"></div>
+        <div class="splash-brand">
+          <h1>MENDOZA</h1>
+        </div>
+        <button class="bar-action bar-action-primary" type="button" data-nav="authChoice">BEGIN</button>
+      </section>
+
+      <section class="screen auth-choice" data-screen="authChoice">
+        <div class="auth-hero">
+          <div class="hero-photo hero-photo-vineyard" aria-hidden="true"></div>
+          <span>ESTABLISHED 1921</span>
+        </div>
+        <section class="split-intro">
+          <div>
+            <h1>JOIN THE<br />CELLAR</h1>
+            <p>Access exclusive vintages from the Mendoza region and curated tastings led by master sommeliers.</p>
+          </div>
+          <span class="material-symbols-outlined cellar-icon" aria-hidden="true">wine_bar</span>
+        </section>
+        <button class="row-action red" type="button" data-nav="signin">
+          <span>SIGN IN WITH EMAIL</span>
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+        </button>
+        <button class="row-action green" type="button" data-nav="signin">
+          <span>SIGN IN WITH PHONE</span>
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+        </button>
+        <div class="two-up">
+          <button type="button" data-nav="map">APPLE ID</button>
+          <button type="button" data-nav="map">GOOGLE</button>
+        </div>
+        <p class="terms-copy">
+          BY CONTINUING, YOU AGREE TO THE SWISS TERROIR ARCHIVAL TERMS AND THE PRIVACY PROTOCOLS
+          ESTABLISHED FOR THE MENDOZA WINE CO. ECOSYSTEM.
+        </p>
+        <div class="legal-links">
+          <button type="button">TERMS</button>
+          <button type="button">PRIVACY</button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="signin">
+        <header class="topbar">
+          <button class="icon-button" type="button" data-back aria-label="Back">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          </button>
+          <h1>MENDOZA</h1>
+          <span></span>
+        </header>
+        <div class="auth-panel">
+          <p class="micro-label">IDENTIFY YOURSELF</p>
+          <h2>WELCOME BACK</h2>
+        </div>
+        <form class="form-block" data-form="signin" novalidate>
+          <label class="line-field">
+            <span>EMAIL OR PHONE</span>
+            <input name="identity" autocomplete="email" />
+          </label>
+          <label class="line-field">
+            <span>PASSWORD</span>
+            <input name="password" autocomplete="current-password" type="password" />
+          </label>
+          <button class="wide-button red" type="submit">
+            <span>LOG IN</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </button>
+          <div class="two-up social-row">
+            <button type="button" data-nav="map">APPLE ID</button>
+            <button type="button" data-nav="map">GOOGLE</button>
+          </div>
+        </form>
+        <button class="text-action" type="button">FORGOT PASSWORD?</button>
+        <button class="text-action create-link" type="button" data-nav="register">NEW TO VINTRA? CREATE ACCOUNT</button>
+        <footer class="screen-footer">MENDOZA © 2024<br />ARCHIVAL COLLECTION</footer>
+      </section>
+
+      <section class="screen" data-screen="register">
+        <header class="topbar">
+          <button class="icon-button" type="button" data-back aria-label="Back">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          </button>
+          <h1>SWISS TERROIR</h1>
+          <span></span>
+        </header>
+        <div class="register-plate">
+          <h2>CREATE ACCOUNT</h2>
+        </div>
+        <form class="form-block register-form" data-form="register" novalidate>
+          <label class="line-field"><span>FULL NAME</span><input name="name" autocomplete="name" /></label>
+          <label class="line-field"><span>EMAIL ADDRESS</span><input name="email" autocomplete="email" type="email" /></label>
+          <label class="line-field"><span>PASSWORD</span><input name="password" type="password" autocomplete="new-password" /></label>
+          <label class="line-field"><span>CONFIRM PASSWORD</span><input name="confirm" type="password" autocomplete="new-password" /></label>
+          <p class="terms-copy compact">
+            BY CREATING AN ACCOUNT, YOU AGREE TO OUR TERMS OF SERVICE AND PRIVACY POLICY REGARDING
+            DATA ARCHIVING.
+          </p>
+          <button class="wide-button red" type="submit">
+            <span>SIGN UP</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+        <button class="text-action create-link" type="button" data-nav="signin">ALREADY A MEMBER? SIGN IN</button>
+        <footer class="screen-footer">© 2024 VINTRA ARCHIVE - SWISS TERROIR AUTHORITY</footer>
+      </section>
+
+      <section class="screen" data-screen="verify">
+        <header class="topbar">
+          <button class="icon-button" type="button" data-back aria-label="Back">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          </button>
+          <h1>SWISS TERROIR</h1>
+          <span></span>
+        </header>
+        <div class="verify-image">
+          <div class="hero-photo hero-photo-vineyard" aria-hidden="true"></div>
+          <span>TERROIR VISTA</span>
+        </div>
+        <section class="content-block">
+          <h2>VERIFY EMAIL</h2>
+          <p>A 4-DIGIT CODE WAS SENT TO YOUR ARCHIVE EMAIL ADDRESS.</p>
+          <div class="code-grid" aria-label="Verification code">
+            <input maxlength="1" inputmode="numeric" aria-label="Digit 1" />
+            <input maxlength="1" inputmode="numeric" aria-label="Digit 2" />
+            <input maxlength="1" inputmode="numeric" aria-label="Digit 3" />
+            <input maxlength="1" inputmode="numeric" aria-label="Digit 4" />
+          </div>
+          <button class="wide-button red" type="button" data-nav="palate">
+            <span>CONFIRM</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </button>
+          <button class="wide-button outline" type="button">
+            <span>RESEND CODE</span>
+            <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+          </button>
+          <aside class="protocol-note">
+            <span class="material-symbols-outlined" aria-hidden="true">info</span>
+            <div>
+              <h3>SECURE PROTOCOL V.3.01</h3>
+              <p>
+                PLEASE CHECK YOUR SPAM FOLDER IF THE CODE DOES NOT ARRIVE WITHIN 60 SECONDS.
+                REPEATED ATTEMPTS MAY TEMPORARILY LOCK YOUR ACCESS TO THE TERROIR ARCHIVE.
+              </p>
+            </div>
+          </aside>
+        </section>
+      </section>
+
+      <section class="screen" data-screen="palate">
+        <header class="topbar sticky">
+          <button class="icon-button" type="button" aria-label="Menu">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+          <h1>SWISS TERROIR</h1>
+          <button class="icon-button" type="button" data-nav="archive" aria-label="Profile">
+            <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>
+          </button>
+        </header>
+        <section class="content-block palate-copy">
+          <h2>REFINE YOUR PALATE</h2>
+          <p>
+            Curate your sensory journey through the high-altitude vineyards of Mendoza. Select
+            your preferences to finalize your digital cellar.
+          </p>
+        </section>
+        <section class="tag-section">
+          <h3>CATEGORIES: GRAPES</h3>
+          <div class="tag-grid">
+            <button type="button" data-taste="MALBEC">MALBEC</button>
+            <button type="button" data-taste="CABERNET">CABERNET</button>
+            <button type="button" data-taste="BONARDA">BONARDA</button>
+            <button type="button" data-taste="TORRONTES">TORRONTÉS</button>
+          </div>
+        </section>
+        <section class="tag-section">
+          <h3>CATEGORIES: STYLES</h3>
+          <div class="tag-grid">
+            <button type="button" data-taste="OAKY">OAKY</button>
+            <button type="button" data-taste="DRY">DRY</button>
+            <button type="button" data-taste="MINERAL">MINERAL</button>
+            <button type="button" data-taste="TANNIC">TANNIC</button>
+          </div>
+        </section>
+        <section class="tag-section">
+          <h3>CATEGORIES: REGIONS</h3>
+          <div class="tag-grid">
+            <button type="button" data-taste="UCO VALLEY">UCO VALLEY</button>
+            <button type="button" data-taste="MAIPU">MAIPU</button>
+            <button type="button" data-taste="LUJAN">LUJÁN</button>
+            <button type="button" data-taste="SALTA">SALTA</button>
+          </div>
+        </section>
+        <button class="add-custom" type="button">ADD CUSTOM TAG</button>
+        <button class="bar-action bar-action-primary" type="button" disabled data-action="finalize-palate">
+          FINALIZE MY CELLAR
+        </button>
+      </section>
+
+      <section class="screen screen-success" data-screen="success">
+        <div class="success-core">
+          <h1>CELLAR PREPARED.</h1>
+          <p>Entering Mendoza...</p>
+          <div class="progress-track"><span></span></div>
+        </div>
+      </section>
+
+      <section class="screen map-screen" data-screen="map">
+        <div class="map-canvas" aria-hidden="true">
+          <span class="map-label yquem">CHATEAU D'YQUEM</span>
+          <span class="map-label norton">BODEGA NORTON</span>
+          <button class="map-pin catena is-selected" type="button" data-action="select-catena">
+            CATENA ZAPATA
+          </button>
+          <div class="map-coords">
+            <p>LOC: 33.1294° S, 68.8256° W</p>
+            <p>ALT: 950M ABOVE SEA LEVEL</p>
+          </div>
+        </div>
+        <header class="topbar sticky translucent">
+          <button class="icon-button" type="button" data-back aria-label="Back">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          </button>
+          <h1>SWISS TERROIR</h1>
+          <div class="header-icons">
+            <span class="material-symbols-outlined" aria-hidden="true">search</span>
+            <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+          </div>
+        </header>
+        <section class="selected-winery">
+          <p class="micro-label red-text">SELECTED</p>
+          <h2>CATENA ZAPATA</h2>
+          <p>AGRELO, LUJÁN DE CUYO, MENDOZA</p>
+          <div class="score-row">
+            <strong>98</strong><span>PARKER</span><strong>2019</strong><span>VINTAGE</span>
+          </div>
+          <button class="wide-button red" type="button" data-nav="profile">
+            <span>VIEW DETAILS</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </button>
+          <p>
+            Founded in 1902, Catena Zapata is known for its pioneering role in resurrecting Malbec
+            and discovering extreme high-altitude terroirs in the Andean foothills of Mendoza.
+          </p>
+          <div class="icon-row">
+            <button type="button"><span class="material-symbols-outlined" aria-hidden="true">directions</span></button>
+            <button type="button"><span class="material-symbols-outlined" aria-hidden="true">favorite</span></button>
+            <button type="button"><span class="material-symbols-outlined" aria-hidden="true">share</span></button>
+          </div>
+        </section>
+      </section>
+
+      <section class="screen" data-screen="profile">
+        <header class="topbar">
+          <button class="icon-button" type="button" data-back aria-label="Back">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          </button>
+          <h1>SWISS TERROIR</h1>
+          <button class="icon-button" type="button" data-nav="archive" aria-label="Profile">
+            <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>
+          </button>
+        </header>
+        <div class="profile-hero">
+          <div class="hero-photo hero-photo-vineyard" aria-hidden="true"></div>
+        </div>
+        <section class="content-block">
+          <h2>CATENA ZAPATA</h2>
+          <p>
+            A pioneer of high-altitude Malbec, the Catena Zapata family has spent generations
+            redefining Argentine viticulture.
+          </p>
+          <div class="hours-grid">
+            <span>HOURS OF OPERATION</span><strong>MON - FRI</strong><em>09:00 - 18:00</em>
+            <strong>SAT - SUN</strong><em>10:00 - 16:00</em>
+          </div>
+          <div class="action-grid three">
+            <button class="red" type="button" data-nav="checkout">BOOK NOW</button>
+            <button type="button">DIRECTIONS</button>
+            <button type="button">FAVORITE</button>
+          </div>
+        </section>
+        <section class="content-block no-top">
+          <div class="section-heading">
+            <h3>TOP RATED WINES</h3>
+            <button type="button">VIEW ALL ARCHIVE</button>
+          </div>
+          <div class="wine-list">
+            <article>
+              <span>98 PTS</span>
+              <h4>2019 · MALBEC<br />ADRIANNA VINEYARD</h4>
+              <strong>$245</strong>
+              <button type="button" data-action="add-cart">ADD</button>
+            </article>
+            <article>
+              <span>96 PTS</span>
+              <h4>2018 · CABERNET SAUVIGNON<br />NICOLAS CATENA</h4>
+              <strong>$180</strong>
+              <button type="button" data-action="add-cart">ADD</button>
+            </article>
+          </div>
+        </section>
+        <section class="content-block no-top">
+          <h3>TASTING CALENDAR</h3>
+          <p>SELECT A DATE FOR YOUR VISIT</p>
+          <div class="date-row">
+            <button type="button" class="is-selected">MON<br /><strong>12</strong></button>
+            <button type="button">TUE<br /><strong>13</strong></button>
+            <button type="button">WED<br /><strong>14</strong></button>
+            <button type="button">THU<br /><strong>15</strong></button>
+            <button type="button">FRI<br /><strong>16</strong></button>
+          </div>
+          <h3>AVAILABLE TIME SLOTS</h3>
+          <div class="time-grid">
+            <button type="button">10:00</button>
+            <button type="button">11:30</button>
+            <button type="button" class="is-selected">13:00</button>
+            <button type="button">15:30</button>
+          </div>
+          <button class="wide-button red" type="button" data-nav="checkout">
+            <span>BOOK TASTING</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </button>
+        </section>
+      </section>
+
+      <section class="screen checkout-screen" data-screen="checkout">
+        <header class="topbar">
+          <button class="icon-button" type="button" data-back aria-label="Back">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          </button>
+          <h1 class="plain-title">CHECKOUT</h1>
+          <button class="icon-button" type="button" data-nav="archive" aria-label="Profile">
+            <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>
+          </button>
+        </header>
+        <section class="checkout-head">
+          <h2>CATENA ZAPATA</h2>
+          <p>MON, 12 OCT - 13:00 <span class="material-symbols-outlined" aria-hidden="true">calendar_today</span></p>
+        </section>
+        <div class="checkout-photo">
+          <div class="hero-photo hero-photo-vineyard" aria-hidden="true"></div>
+        </div>
+        <section class="content-block no-top">
+          <h3>TASTING FLIGHT <span>$85.00<br /><small>PER PERSON</small></span></h3>
+          <p>
+            An exclusive sommelier-led journey through the pyramid-shaped estate. Includes four
+            limited-release vintages and artisanal pairing plates.
+          </p>
+          <h3>SELECTED VINTAGES</h3>
+          <div class="vintage-list">
+            <article><strong>ADRIANNA</strong><span>VINTAGE 2019</span><p>RIVER STONES MALBEC. LIMESTONE SOIL PROFILE.</p></article>
+            <article><strong>NICOLÁS</strong><span>VINTAGE 2018</span><p>CABERNET SAUVIGNON & MALBEC BLEND. ARCHIVAL SERIES.</p></article>
+            <article><strong>WHITE BONES</strong><span>VINTAGE 2020</span><p>CHARDONNAY. HIGH-ALTITUDE COOL CLIMATE PROFILE.</p></article>
+          </div>
+          <div class="guest-row">
+            <span>GUESTS</span>
+            <button type="button" data-action="guest-minus">-</button>
+            <strong data-guest-count>02</strong>
+            <button type="button" data-action="guest-plus">+</button>
+          </div>
+          <h3>PAYMENT METHOD</h3>
+          <div class="payment-list">
+            <button type="button">ADD NEW CARD</button>
+            <button class="is-selected" type="button">SAVED VISA (**** 4455)</button>
+            <button type="button">APPLE PAY</button>
+            <button type="button">GOOGLE PAY</button>
+          </div>
+        </section>
+        <section class="checkout-total">
+          <p><span data-guest-label>2 GUESTS</span><br />$85.00 PER PERSON</p>
+          <h3>TOTAL DUE <small>INCL. SERVICE & TAXES</small></h3>
+          <strong data-total-due>$170.00</strong>
+          <button class="wide-button red" type="button" data-nav="confirmation">
+            <span>PAY & CONFIRM</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </button>
+        </section>
+      </section>
+
+      <section class="screen" data-screen="confirmation">
+        <header class="topbar">
+          <button class="icon-button" type="button" aria-label="Menu">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+          <h1>SWISS TERROIR</h1>
+          <button class="icon-button" type="button" data-nav="archive" aria-label="Profile">
+            <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>
+          </button>
+        </header>
+        <section class="confirmation-card">
+          <p class="micro-label">BOOKING SECURED</p>
+          <h2>RESERVATION CONFIRMED</h2>
+          <p>Your journey through the terroir of Mendoza begins here.</p>
+          <dl>
+            <div><dt>WINERY</dt><dd>CATENA ZAPATA</dd></div>
+            <div><dt>DATE / TIME</dt><dd>MON, 12 OCT - 13:00</dd></div>
+            <div><dt>PARTY SIZE</dt><dd><span data-guest-confirm>02</span> PERSONS</dd></div>
+            <div><dt>BALANCE</dt><dd data-total-confirm>$170.00</dd></div>
+          </dl>
+          <aside class="protocol-note">
+            <span class="material-symbols-outlined" aria-hidden="true">info</span>
+            <div>
+              <h3>ARRIVAL PROTOCOL</h3>
+              <p>Please present this screen or your ID upon arrival. Cancellations must be made 24 hours in advance.</p>
+            </div>
+          </aside>
+          <div class="action-grid three">
+            <button type="button" data-nav="map">NAVIGATION</button>
+            <button type="button" data-nav="reservations">MY RESERVATIONS</button>
+            <button type="button" data-nav="map">SEARCH</button>
+          </div>
+          <p class="archive-id">ARCHIVAL RECORD NO. 8821-MZA</p>
+        </section>
+      </section>
+
+      <section class="screen" data-screen="reservations">
+        <header class="topbar sticky">
+          <button class="icon-button" type="button" aria-label="Menu">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+          <h1>SWISS TERROIR</h1>
+          <button class="icon-button" type="button" data-nav="archive" aria-label="Profile">
+            <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>
+          </button>
+        </header>
+        <section class="content-block">
+          <h2>MY RESERVATIONS</h2>
+          <p class="micro-label red-text">UPCOMING</p>
+          <article class="reservation-card">
+            <h3>CATENA ZAPATA <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></h3>
+            <div class="info-grid">
+              <div><span>DATE / TIME</span><strong>MON, 12 OCT - 13:00</strong></div>
+              <div><span>PARTY SIZE</span><strong><span data-guest-reservation>02</span> PERSONS</strong></div>
+            </div>
+            <p>
+              The "Adrianna Vineyard" Vertical Experience. A private journey through five altitudes
+              of Malbec, exploring the geological nuances of the Uco Valley.
+            </p>
+            <ul>
+              <li><strong>MUNDUS BACILLUS</strong><span>Malbec 2019 / Gualtallary</span></li>
+              <li><strong>RIVER STONES</strong><span>Malbec 2020 / High Altitude</span></li>
+              <li><strong>ARGENTINO</strong><span>Old Vine / 2018 Vintage</span></li>
+            </ul>
+            <div class="action-grid three">
+              <button type="button" data-nav="map">NAVIGATION</button>
+              <button type="button" data-nav="journal">START TASTING</button>
+              <button type="button" data-nav="pass">VIEW TICKET</button>
+            </div>
+          </article>
+          <p class="micro-label">PAST</p>
+          <article class="reservation-card muted-card">
+            <h3>CHÂTEAU CHEVAL BLANC <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></h3>
+            <p>A historic exploration of the Saint-Émilion terroir through three decades.</p>
+          </article>
+        </section>
+        <nav class="bottom-nav">
+          <button type="button" data-nav="archive">CELLARS</button>
+          <button type="button" class="is-active" data-nav="reservations">TASTINGS</button>
+          <button type="button" data-nav="map">SEARCH</button>
+          <button type="button" data-nav="archive">PROFILE</button>
+        </nav>
+      </section>
+
+      <section class="screen" data-screen="pass">
+        <header class="topbar">
+          <button class="icon-button" type="button" data-back aria-label="Close">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+          <h1 class="plain-title">DIGITAL PASS</h1>
+          <button class="icon-button" type="button" data-nav="archive" aria-label="Profile">
+            <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>
+          </button>
+        </header>
+        <section class="pass-card">
+          <h2>CATENA ZAPATA <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></h2>
+          <div class="info-grid">
+            <div><span>DATE / TIME</span><strong>MON, 12 OCT - 13:00</strong></div>
+            <div><span>PARTY SIZE</span><strong><span data-guest-pass>02</span> PERSONS</strong></div>
+          </div>
+          <p class="micro-label">SCAN AT ENTRANCE</p>
+          <div class="qr-code" aria-label="Ticket QR code"></div>
+          <div class="location-row">
+            <div><span>LOCATION</span><strong>MENDOZA, ARGENTINA</strong></div>
+            <span class="material-symbols-outlined" aria-hidden="true">map</span>
+          </div>
+          <p class="archive-id">ARCHIVE ID: CZ-2023-10-12-X99<br />ISSUED: 02.09.2023</p>
+          <p class="legal-note">
+            THIS DIGITAL ASSET REPRESENTS A CONFIRMED RESERVATION AT THE CATENA ZAPATA ESTATE.
+            ENTRY IS SUBJECT TO VERIFICATION OF IDENTIFICATION.
+          </p>
+          <button class="wide-button outline" type="button">
+            <span>SHARE TICKET</span>
+            <span class="material-symbols-outlined" aria-hidden="true">share</span>
+          </button>
+        </section>
+      </section>
+
+      <section class="screen" data-screen="journal">
+        <header class="topbar sticky">
+          <button class="icon-button" type="button" aria-label="Menu">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+          <h1>VINTRA JOURNAL</h1>
+          <button class="icon-button" type="button" data-nav="archive" aria-label="Profile">
+            <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>
+          </button>
+        </header>
+        <section class="content-block">
+          <h2>CATENA ZAPATA TASTING</h2>
+          <p>A curated journey through the high-altitude terroirs of the Uco Valley.</p>
+          <article class="tasting-entry">
+            <div class="wine-thumb texture-one"></div>
+            <div>
+              <span class="entry-number">#1</span>
+              <h3>ADRIANNA VINEYARD MALBEC 2019</h3>
+              <p>14.5% ABV | 18 Months Oak | Gualtallary</p>
+              <div class="entry-actions">
+                <button type="button" data-action="favorite"><span class="material-symbols-outlined" aria-hidden="true">favorite</span></button>
+                <button type="button" data-action="add-cart">ADD TO CART</button>
+              </div>
+            </div>
+          </article>
+          <section class="rating-block">
+            <div><span>OVERALL RATING</span><strong data-rating-output>4.5</strong></div>
+            <div class="rating-row">
+              <button type="button" data-rating="2">2</button>
+              <button type="button" data-rating="3">3</button>
+              <button type="button" data-rating="4">4</button>
+              <button class="is-selected" type="button" data-rating="4.5">4.5</button>
+              <button type="button" data-rating="5">5</button>
+            </div>
+          </section>
+          <h3>SOMMELIER NOTES</h3>
+          <p>
+            Deep violet with notes of black cherry, graphite, and mineral tension. The high altitude
+            imparts a crystalline purity and structural elegance.
+          </p>
+          <div class="trait-grid">
+            <div><span>TANNINS</span><strong>FIRM</strong></div>
+            <div><span>ACIDITY</span><strong>VIBRANT</strong></div>
+            <div><span>FRUIT INTENSITY</span><strong>CONCENTRATED</strong></div>
+          </div>
+          <article class="tasting-entry">
+            <div class="wine-thumb texture-two"></div>
+            <div>
+              <span class="entry-number">#2</span>
+              <h3>NICOLAS CATENA ZAPATA 2018</h3>
+              <p>14.0% ABV | 24 Months French Oak | Blend</p>
+              <div class="entry-actions">
+                <button type="button" data-action="favorite"><span class="material-symbols-outlined" aria-hidden="true">favorite</span></button>
+                <button type="button" data-action="add-cart">ADD TO CART</button>
+              </div>
+            </div>
+          </article>
+        </section>
+        <button class="bar-action bar-action-primary" type="button" data-nav="cart">FINALIZE TASTING</button>
+      </section>
+
+      <section class="screen" data-screen="cart">
+        <header class="topbar sticky">
+          <button class="icon-button" type="button" aria-label="Menu">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+          <h1>VINTRA</h1>
+          <button class="icon-button cart-indicator" type="button" data-nav="cart" aria-label="Cart">
+            <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+            <small data-cart-count>2</small>
+          </button>
+        </header>
+        <section class="content-block">
+          <h2>TASTING COMPLETE</h2>
+          <p>Thank you for joining us at Catena Zapata. We hope these selections resonate with your palate.</p>
+          <article class="cart-item">
+            <div class="wine-thumb texture-one"></div>
+            <div>
+              <span>ESTATE BOTTLED</span>
+              <h3>ADRIANNA VINEYARD MALBEC 2019</h3>
+              <p>18 Months Oak | Gualtallary</p>
+              <div class="cart-row"><strong>$85.00</strong><button type="button" data-action="cart-minus">-</button><b data-line-one>01</b><button type="button" data-action="cart-plus">+</button></div>
+              <button class="remove-line" type="button">REMOVE</button>
+            </div>
+          </article>
+          <article class="cart-item">
+            <div class="wine-thumb texture-two"></div>
+            <div>
+              <span>SIGNATURE BLEND</span>
+              <h3>NICOLAS CATENA ZAPATA 2018</h3>
+              <p>24 Months French Oak | Blend</p>
+              <div class="cart-row"><strong>$120.00</strong><button type="button">-</button><b>01</b><button type="button">+</button></div>
+              <button class="remove-line" type="button">REMOVE</button>
+            </div>
+          </article>
+          <h3>DELIVERY & COLLECTION</h3>
+          <div class="two-up social-row">
+            <button class="is-selected" type="button">COLLECT AT EXIT</button>
+            <button type="button">HOME DELIVERY</button>
+          </div>
+          <h3>PAYMENT METHOD</h3>
+          <div class="payment-card">
+            <span class="material-symbols-outlined" aria-hidden="true">credit_card</span>
+            <strong>VISA .... 4242</strong>
+            <button type="button">EDIT</button>
+          </div>
+          <section class="total-block">
+            <p>TOTAL AMOUNT</p>
+            <strong data-cart-total>$205.00</strong>
+            <span>PRICE INCLUDES LOCAL TAXES AND ARCHIVAL PACKAGING.</span>
+          </section>
+        </section>
+        <button class="bar-action bar-action-primary" type="button" data-nav="archive">PAY & CHECKOUT</button>
+      </section>
+
+      <section class="screen" data-screen="archive">
+        <header class="topbar sticky">
+          <button class="icon-button" type="button" aria-label="Menu">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+          <h1>VINTRA</h1>
+          <div class="header-icons">
+            <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+            <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>
+          </div>
+        </header>
+        <section class="content-block archive-head">
+          <h2>PURCHASE ARCHIVE</h2>
+        </section>
+        <section class="archive-list">
+          <h3>12 OCT 2023 - CATENA ZAPATA</h3>
+          <article>
+            <div class="wine-thumb texture-one"></div>
+            <div><h4>NICOLAS CATENA ZAPATA 2019</h4><p>ARGENTINA · MENDOZA</p></div>
+            <strong>$135.00<br /><small>x01</small></strong>
+          </article>
+          <article>
+            <div class="wine-thumb texture-two"></div>
+            <div><h4>MALBEC ARGENTINO HIGH ALTITUDE</h4><p>ARGENTINA · UCO VALLEY</p></div>
+            <strong>$85.00<br /><small>x02</small></strong>
+          </article>
+          <p class="archive-total">TOTAL: $305.00</p>
+          <h3>28 AUG 2023 - BODEGA ALEANNA</h3>
+          <article>
+            <div class="wine-thumb texture-three"></div>
+            <div><h4>EL ENEMIGO MALBEC</h4><p>ARGENTINA · GUALTALLARY</p></div>
+            <strong>$45.00<br /><small>x06</small></strong>
+          </article>
+          <p class="archive-total">TOTAL: $270.00</p>
+          <h3>15 MAY 2023 - VIÑA COBOS</h3>
+          <article>
+            <div class="wine-thumb texture-four"></div>
+            <div><h4>COBOS VOLTURNO MARCHIORI</h4><p>ARGENTINA · LUJÁN DE CUYO</p></div>
+            <strong>$210.00<br /><small>x01</small></strong>
+          </article>
+          <p class="archive-total">TOTAL: $210.00</p>
+          <button class="wide-button outline" type="button" data-action="export-archive">
+            <span>EXPORT ARCHIVE PDF</span>
+            <span class="material-symbols-outlined" aria-hidden="true">download</span>
+          </button>
+        </section>
+        <nav class="bottom-nav">
+          <button class="is-active" type="button" data-nav="archive">CELLAR</button>
+          <button type="button" data-nav="reservations">TASTINGS</button>
+          <button type="button" data-nav="map">SEARCH</button>
+          <button type="button" data-nav="archive">PROFILE</button>
+        </nav>
+      </section>
+
+      <div class="toast" role="status" aria-live="polite" data-toast></div>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
